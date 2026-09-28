@@ -182,17 +182,17 @@ const MENU = [
     series: '講究系列', category: '風味茶', emoji_cat: '🌸', theme: 'pink', baseKcal: 0,
     items: [
       { id: 214, name: '牡丹紅柚',      emoji: '🌸🍊', price: 70, kcal: 300, caffeine: 2, fixedSugar: true },
-      { id: 215, name: '粉粿牡丹紅柚',  emoji: '🌸🍊', price: 85, kcal: 460, caffeine: 2, fixedSugar: true, builtInKcal: 160 },
+      { id: 215, name: '粉粿牡丹紅柚',  emoji: '🌸🍊', price: 85, kcal: 460, caffeine: 2, fixedSugar: true, builtInKcal: 160, builtInTopping: 0, builtInToppingLabel: '粉粿' },
       { id: 201, name: '牡丹高山青',    emoji: '🌸🏔️', price: 60, kcal: 150, caffeine: 2, limitedSugar: true },
       { id: 202, name: '牡丹蕎麥茶',    emoji: '🌸🌾', price: 60, kcal: 130, caffeine: 0, limitedSugar: true, caffeineFree: true, canHot: true },
-      { id: 203, name: '粉粿牡丹檸檬',  emoji: '🌸🍋', price: 70, kcal: 470, caffeine: 1, limitedSugar: true, traceCaffeine: true, builtInKcal: 160 },
+      { id: 203, name: '粉粿牡丹檸檬',  emoji: '🌸🍋', price: 70, kcal: 470, caffeine: 1, limitedSugar: true, traceCaffeine: true, builtInKcal: 160, builtInTopping: 0, builtInToppingLabel: '粉粿' },
       { id: 204, name: '酸梅湯烏龍綠',  emoji: '🍑🌿', price: 65, kcal: 170, caffeine: 2, fixedSweetIce: true },
       { id: 205, name: '輕檸烏龍綠',    emoji: '🍋🌿', price: 65, kcal: 200, caffeine: 2 },
       { id: 206, name: '糯香檸檬茶',    emoji: '🍋🍶', price: 65, kcal: 390, caffeine: 2, canHot: true },
-      { id: 207, name: '粉粿桂花檸檬',  emoji: '🌼🍋', price: 70, kcal: 360, caffeine: 1, limitedSugar: true, traceCaffeine: true, builtInKcal: 160 },
-      { id: 208, name: '粉粿黑糖檸檬',  emoji: '🤎🍋', price: 70, kcal: 350, caffeine: 1, limitedSugar: true, traceCaffeine: true, builtInKcal: 160 },
+      { id: 207, name: '粉粿桂花檸檬',  emoji: '🌼🍋', price: 70, kcal: 360, caffeine: 1, limitedSugar: true, traceCaffeine: true, builtInKcal: 160, builtInTopping: 0, builtInToppingLabel: '粉粿' },
+      { id: 208, name: '粉粿黑糖檸檬',  emoji: '🤎🍋', price: 70, kcal: 350, caffeine: 1, limitedSugar: true, traceCaffeine: true, builtInKcal: 160, builtInTopping: 0, builtInToppingLabel: '粉粿' },
       { id: 209, name: '荔枝烏龍',      emoji: '🍒🫖', price: 60, kcal: 350, caffeine: 2, inherentSweetKcal: 180 },
-      { id: 210, name: '荔枝蘆薈',      emoji: '🍒', price: 65, kcal: 270, caffeine: 2, fixedSweetIce: true, builtInKcal: 100 },
+      { id: 210, name: '荔枝蘆薈',      emoji: '🍒', price: 65, kcal: 270, caffeine: 2, fixedSweetIce: true, builtInKcal: 100, builtInTopping: 4, builtInToppingLabel: '蘆薈' },
       { id: 211, name: '檸檬紅茶',      emoji: '🍋🍂', price: 60, kcal: 390, caffeine: 3, canHot: true },
       { id: 212, name: '檸檬高山青',    emoji: '🍋🏔️', price: 60, kcal: 390, caffeine: 2, canHot: true },
       { id: 213, name: '桂花蕎麥茶',    emoji: '🌼🌾', price: 60, kcal: 130, caffeine: 0, limitedSugar: true, caffeineFree: true, canHot: true },
@@ -203,14 +203,14 @@ const MENU = [
     items: [
       { id: 301, name: '烏龍綠奶茶',   emoji: '🌿', price: 60, kcal: 500, caffeine: 2, canHot: true },
       { id: 302, name: '糯香奶茶',     emoji: '🍶', price: 60, kcal: 440, caffeine: 2, canHot: true },
-      { id: 303, name: '粉粿黑糖奶茶', emoji: '🤎', price: 70, kcal: 450, caffeine: 1, limitedSugar: true, traceCaffeine: true, builtInKcal: 160 },
+      { id: 303, name: '粉粿黑糖奶茶', emoji: '🤎', price: 70, kcal: 450, caffeine: 1, limitedSugar: true, traceCaffeine: true, builtInKcal: 160, builtInTopping: 0, builtInToppingLabel: '粉粿' },
       { id: 304, name: '黃金蕎麥奶茶', emoji: '🌾', price: 55, kcal: 500, caffeine: 0, caffeineFree: true, canHot: true },
-      { id: 305, name: '逮丸奶茶',     emoji: '🟢', price: 75, kcal: 630, caffeine: 2, includesGrass: true, builtInKcal: 90, canHot: true },
+      { id: 305, name: '逮丸奶茶',     emoji: '🟢', price: 75, kcal: 630, caffeine: 2, includesGrass: true, builtInKcal: 90, builtInTopping: 1, builtInToppingLabel: '草仔粿', canHot: true },
       { id: 306, name: '極黑芝麻奶茶', emoji: '⚫', price: 70, kcal: 550, caffeine: 2, canHot: true },
       { id: 307, name: '島韻紅奶茶',   emoji: '🍂', price: 55, kcal: 500, caffeine: 3, canHot: true },
       { id: 308, name: '烏龍奶茶',     emoji: '🫖', price: 55, kcal: 490, caffeine: 2, canHot: true },
       { id: 309, name: '高山青奶茶',   emoji: '🏔️', price: 55, kcal: 500, caffeine: 2, canHot: true },
-      { id: 311, name: '嫩仙草奶茶',   emoji: '🌿', price: 65, kcal: 360, caffeine: 2, builtInKcal: 90 },
+      { id: 311, name: '嫩仙草奶茶',   emoji: '🌿', price: 65, kcal: 360, caffeine: 2, builtInKcal: 90, builtInTopping: 5, builtInToppingLabel: '嫩仙草' },
     ]
   },
   {
@@ -233,7 +233,7 @@ const MENU = [
       { id: 504, name: '烏龍鮮奶茶',     emoji: '🫖', price: 75, kcal: 290, caffeine: 2, canHot: true },
       { id: 505, name: '島韻紅鮮奶茶',   emoji: '🍂', price: 75, kcal: 320, caffeine: 3, canHot: true },
       { id: 506, name: '極黑芝麻鮮奶茶', emoji: '⚫', price: 85, kcal: 500, caffeine: 2, canHot: true },
-      { id: 508, name: '粉粿黑糖鮮奶茶', emoji: '🤎', price: 85, kcal: 480, caffeine: 1, limitedSugar: true, traceCaffeine: true, builtInKcal: 160 },
+      { id: 508, name: '粉粿黑糖鮮奶茶', emoji: '🤎', price: 85, kcal: 480, caffeine: 1, limitedSugar: true, traceCaffeine: true, builtInKcal: 160, builtInTopping: 0, builtInToppingLabel: '粉粿' },
       { id: 509, name: '高山青鮮奶茶',   emoji: '🏔️', price: 75, kcal: 330, caffeine: 2, canHot: true },
     ]
   },
@@ -243,7 +243,7 @@ const MENU = [
       { id: 601, name: '冬瓜紅茶',   emoji: '🍂', price: 50, kcal: 350, caffeine: 3, inherentSweetKcal: 220 },
       { id: 602, name: '冬瓜青茶',   emoji: '🏔️', price: 50, kcal: 350, caffeine: 2, inherentSweetKcal: 220 },
       { id: 603, name: '冬瓜檸檬',   emoji: '🍋', price: 55, kcal: 410, caffeine: 2, inherentSweetKcal: 220 },
-      { id: 604, name: '冬瓜仙草蜜', emoji: '🍯', price: 55, kcal: 300, caffeine: 2, fixedIce: true, inherentSweetKcal: 220 },
+      { id: 604, name: '冬瓜仙草蜜', emoji: '🍯', price: 55, kcal: 300, caffeine: 2, fixedIce: true, inherentSweetKcal: 220, builtInKcal: 80, builtInTopping: 5, builtInToppingLabel: '嫩仙草' },
       { id: 605, name: '冬瓜蕎麥茶', emoji: '🌾', price: 50, kcal: 350, caffeine: 0, caffeineFree: true, inherentSweetKcal: 220 },
       { id: 606, name: '冬瓜烏龍茶', emoji: '🫖', price: 50, kcal: 350, caffeine: 2, inherentSweetKcal: 220 },
     ]
@@ -402,6 +402,7 @@ let selectedSugar = 0;
 let selectedIce   = 0;
 let selectedPeppercorn = 0;
 let selectedToppings   = [];
+let selectedBuiltInTopping = null;
 let selectedAddAcid    = false;
 let selectedThickenTea = false;
 let selectedNoCaff     = false;
@@ -561,6 +562,7 @@ function openModal(item) {
   currentItem = item;
   selectedSugar = selectedIce = selectedPeppercorn = 0;
   selectedToppings = [];
+  selectedBuiltInTopping = null;
   selectedAddAcid = false;
   selectedThickenTea = false;
   selectedNoCaff = false;
@@ -628,6 +630,7 @@ function openModal(item) {
   if (item.canCustomNoCaff) renderToggleChip('noCaffOptions',     '無咖啡因', 'nocaff');
   if (itemCanHot(item))     renderToggleChip('hotOptions',        '熱飲',     'hot');
 
+  renderReplacementChips();
   renderToppingChips();
   updateModalTotal();
   customModal.classList.add('open');
@@ -731,7 +734,12 @@ function renderToppingChips() {
 
 const HOT_MELT_TOPPINGS = { 0: '粉粿', 2: '粉粿', 5: '仙草' }; // 招牌粉粿, 雙粉, 嫩仙草
 function updateHotPowderWarning() {
-  const meltNames = [...new Set(selectedToppings.filter(i => i in HOT_MELT_TOPPINGS).map(i => HOT_MELT_TOPPINGS[i]))];
+  const activeBuiltIn = selectedBuiltInTopping === null
+    ? currentItem?.builtInTopping
+    : selectedBuiltInTopping;
+  const toppingIndexes = [...selectedToppings];
+  if (Number.isInteger(activeBuiltIn)) toppingIndexes.push(activeBuiltIn);
+  const meltNames = [...new Set(toppingIndexes.filter(i => i in HOT_MELT_TOPPINGS).map(i => HOT_MELT_TOPPINGS[i]))];
   const note = document.getElementById('hotPowderNote');
   if (!note) return;
   if (selectedHot && meltNames.length > 0) {
@@ -745,6 +753,61 @@ function updateHotPowderWarning() {
 function getItemBaseKcal(item) {
   const cat = MENU.find(c => c.items.some(i => i.id === item.id));
   return cat?.baseKcal ?? 0;
+}
+
+function ensureReplacementGroup() {
+  let group = document.getElementById('replacementGroup');
+  if (group) return group;
+
+  const toppingGroup = document.getElementById('toppingOptions')?.closest('.option-group');
+  if (!toppingGroup) return null;
+
+  group = document.createElement('div');
+  group.id = 'replacementGroup';
+  group.className = 'option-group';
+  group.innerHTML = `
+    <label>內含料替換 <small>（不加價、不退差價）</small></label>
+    <div class="option-row" id="replacementOptions"></div>`;
+  toppingGroup.parentNode.insertBefore(group, toppingGroup);
+  return group;
+}
+
+function renderReplacementChips() {
+  const group = ensureReplacementGroup();
+  if (!group) return;
+
+  const originalIndex = currentItem?.builtInTopping;
+  const canReplace = Number.isInteger(originalIndex);
+  group.style.display = canReplace ? 'block' : 'none';
+  if (!canReplace) return;
+
+  const el = document.getElementById('replacementOptions');
+  const originalLabel = currentItem.builtInToppingLabel || TOPPINGS[originalIndex].label;
+  const options = [{ index: null, label: `保留${originalLabel}` }]
+    .concat(TOPPINGS
+      .map((t, index) => ({ index, label: `換${t.label}` }))
+      .filter(option => option.index !== originalIndex));
+
+  el.innerHTML = '';
+  options.forEach(option => {
+    const chip = document.createElement('span');
+    chip.className = 'opt-chip replacement' + (selectedBuiltInTopping === option.index ? ' selected' : '');
+    chip.textContent = option.label;
+    chip.addEventListener('click', () => {
+      selectedBuiltInTopping = option.index;
+      renderReplacementChips();
+      updateHotPowderWarning();
+      updateModalTotal();
+    });
+    el.appendChild(chip);
+  });
+}
+
+function getReplacementText(item) {
+  if (!item || selectedBuiltInTopping === null) return '';
+  const originalLabel = item.builtInToppingLabel || TOPPINGS[item.builtInTopping]?.label;
+  const replacementLabel = TOPPINGS[selectedBuiltInTopping]?.label;
+  return originalLabel && replacementLabel ? `${originalLabel}換${replacementLabel}` : '';
 }
 
 function getDrinkMeta(item) {
@@ -775,9 +838,13 @@ function calcEstKcal() {
   }
 
   const builtIn = item.builtInKcal || 0;
+  const replacementKcal = selectedBuiltInTopping === null
+    ? builtIn
+    : (TOPPINGS[selectedBuiltInTopping]?.kcal ?? builtIn);
   const inherentSweet = item.inherentSweetKcal || 0;
-  const fixedKcal = baseKcal + builtIn + inherentSweet;
-  const adjustableKcal = Math.max(item.kcal - fixedKcal, 0);
+  const originalFixedKcal = baseKcal + builtIn + inherentSweet;
+  const fixedKcal = baseKcal + replacementKcal + inherentSweet;
+  const adjustableKcal = Math.max(item.kcal - originalFixedKcal, 0);
   const drinkKcal = fixedKcal + adjustableKcal * sugarRatio;
 
   let toppingKcal = 0;
@@ -832,6 +899,8 @@ document.getElementById('addToCartBtn').addEventListener('click', () => {
   if (selectedAddAcid)    opts.push('加酸');
   if (selectedThickenTea) opts.push('茶加厚');
   if (selectedNoCaff)     opts.push('無咖啡因');
+  const replacementText = getReplacementText(item);
+  if (replacementText) opts.push(replacementText);
 
   const toppingExtra = calcToppingExtra();
   const toppingLabels = selectedToppings.map(i => TOPPINGS[i].label);

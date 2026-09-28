@@ -79,6 +79,27 @@ test('red pomelo drinks use the supplied fixed-sugar restriction', () => {
   assert.ok(redPomeloDrinks.every(item => item.fixedSugar));
 });
 
+test('drinks with included toppings support replacement without changing price', () => {
+  const items = loadMenu().flatMap(category => category.items);
+  const expectedIncludedToppings = new Map([
+    [215, 0], [203, 0], [207, 0], [208, 0],
+    [210, 4], [303, 0], [305, 1], [311, 5], [508, 0], [604, 5],
+  ]);
+
+  expectedIncludedToppings.forEach((toppingIndex, drinkId) => {
+    const item = items.find(candidate => candidate.id === drinkId);
+    assert.ok(item, `drink ${drinkId} must exist`);
+    assert.equal(item.builtInTopping, toppingIndex);
+  });
+
+  const source = fs.readFileSync('app.js', 'utf8');
+  assert.match(source, /內含料替換/);
+  assert.match(source, /不加價、不退差價/);
+  assert.match(source, /function getReplacementText\(/);
+  assert.match(source, /currentItem\.price \+ calcToppingExtra\(\)/);
+  assert.doesNotMatch(source, /currentItem\.price \+ calcToppingExtra\(\) \+ selectedBuiltInTopping/);
+});
+
 test('adding to cart triggers a compact visual confirmation with a cart next step', () => {
   const source = fs.readFileSync('app.js', 'utf8');
   const styles = fs.readFileSync('style.css', 'utf8');

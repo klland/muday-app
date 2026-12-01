@@ -71,6 +71,14 @@ test('hot drink availability matches the supplied menu image', () => {
   assert.deepEqual(actualHotDrinks, hotDrinks);
 });
 
+test('drinks labeled caffeine-free on the Puzi menu use the caffeine-free indicator', () => {
+  const drinks = loadMenu().flatMap(category => category.items);
+  const expected = ['油切蕎麥茶', '牡丹蕎麥茶', '桂花蕎麥茶', '黃金蕎麥奶茶', '奶蓋蕎麥茶', '蕎麥鮮奶茶', '冬瓜蕎麥茶'];
+
+  assert.deepEqual(drinks.filter(item => item.caffeine === 0).map(item => item.name), expected);
+  assert.deepEqual(drinks.filter(item => item.caffeineFree).map(item => item.name), expected);
+});
+
 test('red pomelo drinks use the supplied fixed-sugar restriction', () => {
   const items = loadMenu().flatMap(category => category.items);
   const redPomeloDrinks = items.filter(item => item.name.includes('牡丹紅柚'));

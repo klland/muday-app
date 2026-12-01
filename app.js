@@ -174,7 +174,7 @@ const MENU = [
       { id: 102, name: '糯米香茶',    emoji: '🍶', price: 45, kcal: 200, caffeine: 2, canHot: true },
       { id: 103, name: '島韻紅茶',    emoji: '🍂', price: 40, kcal: 200, caffeine: 3, canHot: true },
       { id: 104, name: '炭培烏龍',    emoji: '🫖', price: 40, kcal: 200, caffeine: 2 },
-      { id: 105, name: '油切蕎麥茶',  emoji: '🌾', price: 40, kcal: 10, caffeine: 1, traceCaffeine: true, canCustomNoCaff: true, popular: true, canHot: true },
+      { id: 105, name: '油切蕎麥茶',  emoji: '🌾', price: 40, kcal: 10, caffeine: 0, caffeineFree: true, canCustomNoCaff: true, popular: true, canHot: true },
       { id: 106, name: '手採高山青',  emoji: '🏔️', price: 40, kcal: 200, caffeine: 2, canHot: true },
     ]
   },
@@ -220,7 +220,7 @@ const MENU = [
       { id: 402, name: '奶蓋糯香茶', emoji: '🍶', price: 75, kcal: 430, caffeine: 2 },
       { id: 403, name: '奶蓋島韻紅', emoji: '🍂', price: 70, kcal: 430, caffeine: 3 },
       { id: 404, name: '奶蓋烏龍茶', emoji: '🫖', price: 70, kcal: 430, caffeine: 2 },
-      { id: 405, name: '奶蓋蕎麥茶', emoji: '🌾', price: 70, kcal: 230, caffeine: 1, traceCaffeine: true, canCustomNoCaff: true },
+      { id: 405, name: '奶蓋蕎麥茶', emoji: '🌾', price: 70, kcal: 230, caffeine: 0, caffeineFree: true, canCustomNoCaff: true },
       { id: 406, name: '奶蓋高山青', emoji: '🏔️', price: 70, kcal: 430, caffeine: 2 },
     ]
   },

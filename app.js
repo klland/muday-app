@@ -10,13 +10,14 @@ const FIREBASE_CONFIG = {
   messagingSenderId: "247833012135",
   appId: "1:247833012135:web:99d46fe214086f287bf882"
 };
-firebase.initializeApp(FIREBASE_CONFIG);
-const db = firebase.database();
+const guestMode = Boolean(window.guestDatabase);
+if (!guestMode) firebase.initializeApp(FIREBASE_CONFIG);
+const db = guestMode ? window.guestDatabase : firebase.database();
 
 // ============================================================
 // 群組隔離：從 URL 讀取 ?group=xxx，預設 'default'
 // ============================================================
-const GROUP_ID = new URLSearchParams(window.location.search).get('group') || 'default';
+const GROUP_ID = guestMode ? 'local' : new URLSearchParams(window.location.search).get('group') || 'default';
 
 // ============================================================
 // LIFF ID
@@ -28,99 +29,79 @@ const THEME_EN = {
   gold: 'Cheese Cap', blue: 'Fresh Milk', teal: 'Winter Melon',
 };
 
-// 每杯獨立顏色（liquid: 主色, top: 底層深色）
-// 參考 drinks.jsx，未收錄的杯子依茶底特性補色
+// 茶湯主色；奶蓋沿用對應原茶的顏色。
 const DRINK_COLORS = {
-  // 原味茶 Pure Tea
-  101: { liquid: '#d4d6a8', top: '#b8bc83' }, // 輕香烏龍綠 — 淺綠
-  102: { liquid: '#e6dcb8', top: '#c8b985' }, // 糯米香茶 — 米黃
-  103: { liquid: '#b86d42', top: '#9a5530' }, // 島韻紅茶 — 紅棕
-  104: { liquid: '#a87550', top: '#855a3a' }, // 炭培烏龍 — 焦棕
-  105: { liquid: '#c9a85e', top: '#a88540' }, // 油切蕎麥茶 — 金黃
-  106: { liquid: '#b8c88a', top: '#92a568' }, // 手採高山青 — 草綠
-
-  // 風味茶 Flavor Tea
-  201: { liquid: '#d4c8a0', top: '#b0a070' }, // 牡丹高山青 — 淡金綠
-  202: { liquid: '#c8c090', top: '#a89a68' }, // 牡丹蕎麥茶 — 米綠
-  203: { liquid: '#eae0a0', top: '#d68a68' }, // 粉粿牡丹檸檬 — 蛋黃橙
-  204: { liquid: '#c89878', top: '#a07050' }, // 酸梅湯烏龍綠 — 梅棕
-  205: { liquid: '#d8dca0', top: '#b8be78' }, // 輕檸烏龍綠 — 黃綠
-  206: { liquid: '#dcd898', top: '#b4b060' }, // 糯香檸檬茶 — 淡黃
-  207: { liquid: '#e8d898', top: '#c4a860' }, // 粉粿桂花檸檬 — 桂花黃
-  208: { liquid: '#c88868', top: '#a06040' }, // 粉粿黑糖檸檬 — 糖棕
-  209: { liquid: '#d89488', top: '#b26e60' }, // 荔枝烏龍 — 荔枝粉
-  210: { liquid: '#d8b0a0', top: '#b08878' }, // 荔枝蘆薈 — 淡粉
-  211: { liquid: '#c28050', top: '#96602e' }, // 檸檬紅茶 — 紅橙
-  212: { liquid: '#d0c898', top: '#a8a070' }, // 檸檬高山青 — 淡黃綠
-  213: { liquid: '#d8c890', top: '#b0a060' }, // 桂花蕎麥茶 — 桂花金
-  214: { liquid: '#d89078', top: '#b46550' }, // 牡丹紅柚 — 柚紅
-  215: { liquid: '#e0a080', top: '#c47458' }, // 粉粿牡丹紅柚 — 粉粿柚紅
-
-  // 奶茶 Milk Tea
-  301: { liquid: '#c8a678', top: '#a07f50' }, // 烏龍綠奶茶
-  302: { liquid: '#d4b888', top: '#a88858' }, // 糯香奶茶 — 奶褐
-  303: { liquid: '#a87a50', top: '#6e4a28' }, // 粉粿黑糖奶茶 — 深棕
-  304: { liquid: '#c8b070', top: '#a08840' }, // 黃金蕎麥奶茶 — 蕎麥金
-  305: { liquid: '#b88858', top: '#5a8040' }, // 逮丸奶茶 — 棕+草綠頂
-  306: { liquid: '#6a5648', top: '#3a2e28' }, // 極黑芝麻奶茶 — 墨黑
-  307: { liquid: '#b87858', top: '#885040' }, // 島韻紅奶茶 — 紅棕奶
-  308: { liquid: '#c09870', top: '#986848' }, // 烏龍奶茶 — 烏龍褐
-  309: { liquid: '#b8c078', top: '#909858' }, // 高山青奶茶 — 青綠奶
-  311: { liquid: '#8a9870', top: '#606848' }, // 嫩仙草奶茶 — 仙草綠
-
-  // 芝士奶蓋 Cheese Cap
-  401: { liquid: '#c2c88a', top: '#f4e8c8' }, // 奶蓋烏龍綠 — 綠+奶蓋
-  402: { liquid: '#d8c898', top: '#f4e8c8' }, // 奶蓋糯香茶 — 米+奶蓋
-  403: { liquid: '#a86540', top: '#f4e8c8' }, // 奶蓋島韻紅 — 紅棕+奶蓋
-  404: { liquid: '#b88858', top: '#f4e8c8' }, // 奶蓋烏龍茶 — 烏龍+奶蓋
-  405: { liquid: '#c8a858', top: '#f4e8c8' }, // 奶蓋蕎麥茶 — 金+奶蓋
-  406: { liquid: '#b8c080', top: '#f4e8c8' }, // 奶蓋高山青 — 青綠+奶蓋
-
-  // 鮮奶茶 Fresh Milk
-  501: { liquid: '#c8cf9a', top: '#8f9b5e' }, // 烏龍綠鮮奶茶 — 淡橄欖奶綠
-  502: { liquid: '#e6dcc2', top: '#c3ad74' }, // 糯香鮮奶茶 — 糯米米金
-  503: { liquid: '#d9c48a', top: '#a68a4c' }, // 蕎麥鮮奶茶 — 烘焙麥茶
-  504: { liquid: '#c3b987', top: '#827446' }, // 烏龍鮮奶茶 — 烏龍棕綠
-  505: { liquid: '#c99a78', top: '#8f5b42' }, // 島韻紅鮮奶茶 — 紅茶奶棕
-  506: { liquid: '#7b7168', top: '#3e352f' }, // 極黑芝麻鮮奶 — 芝麻灰黑
-  508: { liquid: '#c79262', top: '#7a4b2f' }, // 粉粿黑糖鮮奶 — 黑糖琥珀
-  509: { liquid: '#b8c79a', top: '#6f8a5b' }, // 高山青鮮奶茶 — 青茶冷綠
-
-  // 冬瓜茶 Winter Melon
-  601: { liquid: '#b08a55', top: '#8a6838' }, // 冬瓜紅茶
-  602: { liquid: '#a8a870', top: '#808050' }, // 冬瓜青茶 — 青褐
-  603: { liquid: '#d8c078', top: '#b0984a' }, // 冬瓜檸檬 — 蜜黃
-  604: { liquid: '#908868', top: '#605840' }, // 冬瓜仙草蜜 — 仙草褐
-  605: { liquid: '#c0b070', top: '#988848' }, // 冬瓜蕎麥茶 — 蕎麥蜜
-  606: { liquid: '#b09868', top: '#887040' }, // 冬瓜烏龍茶 — 烏龍蜜
+  101: '#bda345', 102: '#ebc77d', 103: '#91380f', 104: '#774019', 105: '#dfcc92', 106: '#c8c669',
+  201: '#c9b56b', 202: '#d8bd87', 203: '#f7d58c', 204: '#96462a', 205: '#bfaa48',
+  206: '#efd183', 207: '#f7db91', 208: '#edc271', 209: '#cc8d30', 210: '#eddbba',
+  211: '#ae501d', 212: '#d4c463', 213: '#e3c581', 214: '#ed8772', 215: '#ed8772',
+  301: '#cdbf9e', 302: '#e0c8aa', 303: '#d4ae8d', 304: '#dfceaa', 305: '#d5b696',
+  306: '#978f8b', 307: '#d5a58a', 308: '#c19e84', 309: '#c8c6a5', 311: '#d7b99e',
+  501: '#d5c9a9', 502: '#e7cfb5', 503: '#e4d5b0', 504: '#cfaf94', 505: '#d9a78c',
+  506: '#ada5a2', 508: '#dcbb9a', 509: '#ccd0af',
+  601: '#893f18', 602: '#b5893c', 603: '#df973b', 604: '#a56531', 605: '#c6a367', 606: '#94531b',
 };
 
-// fallback theme 色（無獨立顏色時使用）
-const THEME_LIQUID = {
-  green: '#d4d6a8', pink: '#d89488', brown: '#a87a50',
-  gold:  '#c9a85e', blue:  '#d8cfa8', teal:  '#b08a55',
-};
-const THEME_TOP = {
-  green: '#b8bc83', pink: '#b26e60', brown: '#6e4a28',
-  gold:  '#a88540', blue:  '#a68860', teal:  '#8a6838',
-};
+function citrusSvg(id) {
+  const grapefruit = id === 214 || id === 215;
+  const rind = grapefruit ? '#ffca84' : id === 205 ? '#bdd44c' : '#ffdc55';
+  const pulp = grapefruit ? '#f57361' : id === 205 ? '#dcde63' : '#ffdb61';
+  return `<g transform="translate(25 36) rotate(14)">
+    <circle r="11" fill="${rind}"/><circle r="9.6" fill="${pulp}" stroke="#fff5cf" stroke-width="1.4"/>
+    <path d="M0 -9V9 M-9 0H9 M-6.4 -6.4L6.4 6.4 M6.4 -6.4L-6.4 6.4" stroke="#fff5cf" stroke-width="1"/>
+    <circle r="1.5" fill="#fff5cf"/>
+  </g>`;
+}
 
-// InkCup 手繪風 SVG 杯子
-function cupSvg(theme, id) {
-  const c = (id && DRINK_COLORS[id]) || null;
-  const liquid = c ? c.liquid : (THEME_LIQUID[theme] || '#a87a50');
-  const top    = c ? c.top    : (THEME_TOP[theme]    || '#6e4a28');
-  const stroke = '#2d2418';
-  const accentLayer = theme === 'gold'
-    ? `<path d="M11 20 L49 20 L48.4 28 L11.6 28 Z" fill="${top}" opacity="0.95"/>`
-    : `<path d="M14 50 L14 60 Q14 66 20 66 L40 66 Q46 66 46 60 L46 50 Z" fill="${top}" opacity="0.7"/>`;
-  return `<svg width="56" height="70" viewBox="0 0 60 75" style="display:block">
-    <path d="M11 20 L14 60 Q14 66 20 66 L40 66 Q46 66 46 60 L49 20 Z" fill="${liquid}" opacity="0.85"/>
-    ${accentLayer}
-    <path d="M11 20 L14 60 Q14 66 20 66 L40 66 Q46 66 46 60 L49 20" fill="none" stroke="${stroke}" stroke-width="1.1" stroke-linejoin="round"/>
-    <path d="M8 20 Q8 14 30 13 Q52 14 52 20 Z" fill="#f7f1e4" stroke="${stroke}" stroke-width="1.1"/>
-    <line x1="33" y1="13" x2="36" y2="4" stroke="${stroke}" stroke-width="1.4" stroke-linecap="round"/>
-    <line x1="10" y1="22" x2="50" y2="22" stroke="${stroke}" stroke-width="0.5" opacity="0.5"/>
+function cupToppings(drink, opts, toppings) {
+  const swap = opts.find(opt => String(opt).includes('換'));
+  const base = swap ? TOPPINGS.findIndex(t => swap.endsWith(t.label)) : drink?.builtInTopping;
+  const kinds = [base, ...toppings.map(label => TOPPINGS.findIndex(t => t.label === label))]
+    .filter(i => i >= 0).flatMap(i => i === 2 ? [0, 3] : [i]);
+  if (!kinds.length) return '';
+  const colors = ['#efa916', '#526533', null, '#673419', '#fffbed', '#39291e'];
+  return [[20,62], [30,63], [40,62], [25,55], [36,54], [30,60]].map(([x,y], n) => {
+    const kind = kinds[n % kinds.length];
+    const round = kind === 1 || kind === 3;
+    return `<rect x="${x-5}" y="${y-5}" width="10" height="10" rx="${round ? 5 : 1.6}"
+      transform="rotate(${n % 2 ? 24 : -17} ${x} ${y})" fill="${colors[kind]}" opacity="${n % 2 ? .94 : .76}"/>`;
+  }).join('');
+}
+
+let cupSerial = 0;
+function cupSvg(theme, id, order = {}) {
+  const drink = MENU.flatMap(cat => cat.items).find(item => item.id === id);
+  const name = drink?.name || '';
+  const opts = toArr(order.opts);
+  const cap = theme === 'gold';
+  const liquid = DRINK_COLORS[cap ? id - 300 : id] || '#b17a4b';
+  const clip = 'tea-cup-' + ++cupSerial;
+  const ice = opts.some(o => /熱飲|去冰/.test(o)) ? 0 : opts.includes('微冰') ? 1 : opts.includes('少冰') ? 2 : 3;
+  const cubes = [[39,32,30], [23,42,-24], [36,53,18]].slice(0, ice).map(([x,y,a]) =>
+    `<rect x="-7" y="-6" width="14" height="12" rx="2.4" transform="translate(${x} ${y}) rotate(${a})"/>`).join('');
+  const flowers = [[41,27],[45,43],[17,51]].map(([x,y]) =>
+    `<path transform="translate(${x} ${y})" d="M0 0C-5 -2 -1 -5 0 -1C2 -5 5 -1 1 0C5 2 1 5 0 1C-2 5 -5 1 0 0" fill="#e89718"/>`).join('');
+
+  return `<svg width="56" height="70" viewBox="0 0 60 75" style="display:block" aria-hidden="true">
+    <defs><clipPath id="${clip}"><path d="M7 16H53L47.8 65Q47.4 69 43 69H17Q12.6 69 12.2 65Z"/></clipPath></defs>
+    <path d="M32 22L40 3H45L37 22Z" fill="#205b38"/>
+    <g clip-path="url(#${clip})">
+      <rect x="7" y="16" width="46" height="7" fill="#e9e5df" opacity=".66"/>
+      <rect x="7" y="${cap ? 27 : 22}" width="46" height="48" fill="${liquid}"/>
+      ${cap ? '<path d="M7 22H53V27H7Z" fill="#fffefa"/>' : ''}
+      <g fill="#fff9ed" opacity="${name.includes('奶茶') ? '.12' : '.21'}">${cubes}</g>
+      ${theme === 'brown' && name.includes('奶茶') ? `<path fill="#fff8ed" opacity=".47"
+        d="M8 48Q17 41 28 46T51 40Q44 55 28 51T8 56Z"/>` : ''}
+      ${theme === 'blue' ? `<path fill="#fff7e6" opacity=".52" d="M10 61Q19 48 29 51T51 39V70H10Z"/>
+        <path fill="#fffaf1" opacity=".82" d="M12 67Q20 55 30 57T49 46V52Q41 64 30 62T16 67Z"/>` : ''}
+      ${name.includes('黑糖') ? '<path d="M10 70V48Q18 64 27 54T42 46L51 38Q44 55 28 58T12 70Z M10 70Q29 54 38 59L50 54V70Z" fill="#864019" opacity=".82"/>' : ''}
+      ${/檸|紅柚/.test(name) ? citrusSvg(id) : ''}
+      ${name.includes('桂花') ? flowers : ''}
+      ${cupToppings(drink, opts, toArr(order.toppings))}
+      <path d="M13 28L14.5 43" stroke="white" stroke-width="2.2" stroke-linecap="round" opacity=".93"/>
+    </g>
+    <rect x="5" y="13" width="50" height="5" rx="2.5" fill="#d6d1ca" opacity=".8"/>
+    <path d="M9 14.5H49" stroke="white" opacity=".7" stroke-width="1.5"/>
   </svg>`;
 }
 
@@ -268,9 +249,9 @@ const SUGAR_RATIOS         = [1.0, 0.7, 0.5, 0.3, 0.1, 0.0];
 const SUGAR_RATIOS_LIMITED = [1.0, 0.5]; // 正常甜, 半糖
 
 // ===== localStorage =====
-const LS_FAVORITES = 'muday_favorites';
+const LS_FAVORITES = guestMode ? 'muday_guest_favorites' : 'muday_favorites';
 const LS_HISTORY   = 'muday_history';
-const LS_CART      = 'muday_cart';
+const LS_CART      = guestMode ? 'muday_guest_cart' : 'muday_cart';
 
 function getFavorites() {
   return new Set(JSON.parse(localStorage.getItem(LS_FAVORITES) || '[]'));
@@ -360,7 +341,7 @@ function showAddToCartFeedback(item, opts, toppings, itemQty) {
   feedback.className = 'cart-feedback';
   feedback.setAttribute('aria-label', `已加入 ${item.name}，查看茶籃`);
   feedback.innerHTML = `
-    <span class="cart-feedback-cup">${cupSvg(theme, item.id)}</span>
+    <span class="cart-feedback-cup">${cupSvg(theme, item.id, { opts, toppings })}</span>
     <span class="cart-feedback-main">
       <span class="cart-feedback-stamp">已入籃</span>
       <span class="cart-feedback-name">${escapeHtml(item.name)}${itemQty > 1 ? ` × ${itemQty}` : ''}</span>
@@ -559,6 +540,7 @@ function itemCanHot(item) {
 
 // ===== Modal 客製化 =====
 function openModal(item) {
+  document.querySelector('.cart-feedback')?.remove();
   currentItem = item;
   selectedSugar = selectedIce = selectedPeppercorn = 0;
   selectedToppings = [];
@@ -932,6 +914,7 @@ closeCart.addEventListener('click', closeCartPanel);
 overlay.addEventListener('click', closeCartPanel);
 
 function openCart() {
+  document.querySelector('.cart-feedback')?.remove();
   renderCart();
   cartPanel.classList.add('open');
   overlay.classList.add('show');
@@ -1049,7 +1032,7 @@ async function renderCart() {
     const itemTheme = item.theme || (cat && cat.theme) || 'brown';
     div.innerHTML = `
       <div class="cart-item-cup">
-        ${cupSvg(itemTheme, item.drinkId || item.id)}
+        ${cupSvg(itemTheme, item.drinkId || item.id, item)}
       </div>
       <div class="cart-item-info">
         <div class="cart-item-code">${code}</div>
@@ -1131,7 +1114,7 @@ checkoutBtn.addEventListener('click', async () => {
     await submitToFirebase(name, cartSnapshot, total);
   } catch(e) {
     console.warn('Firebase:', e);
-    showToast('訂單送出失敗，請檢查網路後再試', 'error');
+    showToast(guestMode ? '儲存失敗，請檢查瀏覽器儲存空間' : '訂單送出失敗，請檢查網路後再試', 'error');
     return;
   }
 
@@ -1288,7 +1271,7 @@ historyBtn.addEventListener('click', async () => {
           return `
             <div class="history-drink">
               <div class="history-drink-mark">
-                <div class="history-cup">${cupSvg(drinkMeta.theme, drinkMeta.id)}</div>
+                <div class="history-cup">${cupSvg(drinkMeta.theme, drinkMeta.id, i)}</div>
                 <span class="history-qty">×${i.qty || 1}</span>
               </div>
               <div class="history-drink-info">
@@ -1384,6 +1367,10 @@ async function loadGroupSubtitleOnce() {
 
 function startGroupSubtitleSync() {
   if (!groupSubtitleInput) return;
+  if (guestMode) {
+    loadGroupSubtitleOnce();
+    return;
+  }
   if (groupMetaRef) return; // already listening
 
   groupMetaRef = db.ref(groupMetaPath());
@@ -1532,7 +1519,7 @@ function renderGroupOrders() {
       html += `
         <div class="group-item">
           <div class="group-item-mark">
-            <div class="group-cup">${cupSvg(drinkMeta.theme, drinkMeta.id)}</div>
+            <div class="group-cup">${cupSvg(drinkMeta.theme, drinkMeta.id, item)}</div>
             <span class="group-item-qty-badge">×${item.qty}</span>
           </div>
           <div class="group-item-info">
@@ -1733,4 +1720,5 @@ document.getElementById('stickyCartIcon').addEventListener('click', () => {
 buildMenu();
 updateCartBadge();
 updateGroupBadge();
-initLiff();
+if (guestMode) nameRow.style.display = 'flex';
+else initLiff();

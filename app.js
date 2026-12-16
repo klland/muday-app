@@ -567,6 +567,14 @@ function openModal(item) {
   qty = 1;
 
   document.getElementById('modalTitle').textContent = item.name;
+  document.getElementById('modalDrinkPreview')?.remove();
+  if (item.id === 312) {
+    const preview = document.createElement('div');
+    preview.id = 'modalDrinkPreview';
+    preview.style.cssText = 'display:grid;justify-items:center;margin-bottom:12px';
+    preview.innerHTML = cupSvg('brown', item.id);
+    document.getElementById('modalPrice').before(preview);
+  }
   document.getElementById('modalPrice').textContent = `$${item.price}`;
   document.getElementById('qtyDisplay').textContent = 1;
   document.getElementById('modalTags').innerHTML = itemTags(item).map(t => `<span class="tag ${t.cls}">${t.text}</span>`).join('');

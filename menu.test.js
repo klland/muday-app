@@ -20,7 +20,7 @@ const expectedMenu = {
     ['炭培烏龍', 40], ['油切蕎麥茶', 40], ['手採高山青', 40],
   ],
   風味茶: [
-    ['牡丹紅柚', 70], ['粉粿牡丹紅柚', 85], ['牡丹高山青', 60],
+    ['牡丹紅柚', 70], ['粉粿牡丹紅柚', 85], ['芭樂紅柚', 65], ['牡丹高山青', 60],
     ['牡丹蕎麥茶', 60], ['粉粿牡丹檸檬', 70], ['酸梅湯烏龍綠', 65],
     ['輕檸烏龍綠', 65], ['糯香檸檬茶', 65], ['粉粿桂花檸檬', 70],
     ['粉粿黑糖檸檬', 70], ['荔枝烏龍', 60], ['荔枝蘆薈', 65],
@@ -29,7 +29,7 @@ const expectedMenu = {
   奶茶: [
     ['烏龍綠奶茶', 60], ['糯香奶茶', 60], ['粉粿黑糖奶茶', 70],
     ['黃金蕎麥奶茶', 55], ['逮丸奶茶', 75], ['極黑芝麻奶茶', 70],
-    ['島韻紅奶茶', 55], ['烏龍奶茶', 55], ['高山青奶茶', 55], ['嫩仙草奶茶', 65],
+    ['島韻紅奶茶', 55], ['烏龍奶茶', 55], ['高山青奶茶', 55], ['嫩仙草奶茶', 65], ['芭樂甘露', 75],
   ],
   芝士奶蓋: [
     ['奶蓋烏龍綠', 75], ['奶蓋糯香茶', 75], ['奶蓋島韻紅', 70],
@@ -54,7 +54,7 @@ const hotDrinks = new Set([
   '蕎麥鮮奶茶', '烏龍鮮奶茶', '島韻紅鮮奶茶', '極黑芝麻鮮奶茶', '高山青鮮奶茶',
 ]);
 
-test('menu matches the supplied June 2026 menu image', () => {
+test('single-cup menu matches the Puzi menu', () => {
   const menu = loadMenu();
   const actualMenu = Object.fromEntries(menu.map(category => [
     category.category,
@@ -73,7 +73,7 @@ test('hot drink availability matches the supplied menu image', () => {
 
 test('drinks labeled caffeine-free on the Puzi menu use the caffeine-free indicator', () => {
   const drinks = loadMenu().flatMap(category => category.items);
-  const expected = ['油切蕎麥茶', '牡丹蕎麥茶', '桂花蕎麥茶', '黃金蕎麥奶茶', '奶蓋蕎麥茶', '蕎麥鮮奶茶', '冬瓜蕎麥茶'];
+  const expected = ['油切蕎麥茶', '牡丹蕎麥茶', '桂花蕎麥茶', '黃金蕎麥奶茶', '芭樂甘露', '奶蓋蕎麥茶', '蕎麥鮮奶茶', '冬瓜蕎麥茶'];
 
   assert.deepEqual(drinks.filter(item => item.caffeine === 0).map(item => item.name), expected);
   assert.deepEqual(drinks.filter(item => item.caffeineFree).map(item => item.name), expected);

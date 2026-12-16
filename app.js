@@ -31,6 +31,7 @@ const THEME_EN = {
 
 // 茶湯主色；奶蓋沿用對應原茶的顏色。
 const DRINK_COLORS = {
+  216: '#e48d83', 312: '#e9ab9e',
   101: '#bda345', 102: '#ebc77d', 103: '#91380f', 104: '#774019', 105: '#dfcc92', 106: '#c8c669',
   201: '#c9b56b', 202: '#d8bd87', 203: '#f7d58c', 204: '#96462a', 205: '#bfaa48',
   206: '#efd183', 207: '#f7db91', 208: '#edc271', 209: '#cc8d30', 210: '#eddbba',
@@ -43,7 +44,7 @@ const DRINK_COLORS = {
 };
 
 function citrusSvg(id) {
-  const grapefruit = id === 214 || id === 215;
+  const grapefruit = id === 214 || id === 215 || id === 216;
   const rind = grapefruit ? '#ffca84' : id === 205 ? '#bdd44c' : '#ffdc55';
   const pulp = grapefruit ? '#f57361' : id === 205 ? '#dcde63' : '#ffdb61';
   return `<g transform="translate(25 36) rotate(14)">
@@ -57,9 +58,9 @@ function cupToppings(drink, opts, toppings) {
   const swap = opts.find(opt => String(opt).includes('換'));
   const base = swap ? TOPPINGS.findIndex(t => swap.endsWith(t.label)) : drink?.builtInTopping;
   const kinds = [base, ...toppings.map(label => TOPPINGS.findIndex(t => t.label === label))]
-    .filter(i => i >= 0).flatMap(i => i === 2 ? [0, 3] : [i]);
+    .filter(i => i >= 0).flatMap(i => i === 2 ? [0, 3] : i === 7 ? [0, 1] : [i]);
   if (!kinds.length) return '';
-  const colors = ['#efa916', '#526533', null, '#673419', '#fffbed', '#39291e'];
+  const colors = ['#efa916', '#526533', null, '#673419', '#fffbed', '#39291e', '#f8ead7'];
   return [[20,62], [30,63], [40,62], [25,55], [36,54], [30,60]].map(([x,y], n) => {
     const kind = kinds[n % kinds.length];
     const round = kind === 1 || kind === 3;
@@ -128,6 +129,8 @@ const DRINK_EN = {
   211: 'Lemon Black Tea',      212: 'Lemon High Mountain',
   213: 'Osmanthus Buckwheat',  214: 'Peony Red Pomelo',
   215: 'Tapioca Peony Pomelo',
+  216: 'Pink Guava Grapefruit',
+  312: 'Pink Guava Sago',
   301: 'Oolong Green Milk',    302: 'Glutinous Milk Tea',
   303: 'Brown Sugar Milk',     304: 'Buckwheat Milk Tea',
   305: 'Taiwan Milk Tea',      306: 'Black Sesame Milk',
@@ -164,6 +167,7 @@ const MENU = [
     items: [
       { id: 214, name: '牡丹紅柚',      emoji: '🌸🍊', price: 70, kcal: 300, caffeine: 2, fixedSugar: true },
       { id: 215, name: '粉粿牡丹紅柚',  emoji: '🌸🍊', price: 85, kcal: 460, caffeine: 2, fixedSugar: true, builtInKcal: 160, builtInTopping: 0, builtInToppingLabel: '粉粿' },
+      { id: 216, name: '芭樂紅柚', emoji: '🍊', price: 65 },
       { id: 201, name: '牡丹高山青',    emoji: '🌸🏔️', price: 60, kcal: 150, caffeine: 2, limitedSugar: true },
       { id: 202, name: '牡丹蕎麥茶',    emoji: '🌸🌾', price: 60, kcal: 130, caffeine: 0, limitedSugar: true, caffeineFree: true, canHot: true },
       { id: 203, name: '粉粿牡丹檸檬',  emoji: '🌸🍋', price: 70, kcal: 470, caffeine: 1, limitedSugar: true, traceCaffeine: true, builtInKcal: 160, builtInTopping: 0, builtInToppingLabel: '粉粿' },
@@ -192,6 +196,7 @@ const MENU = [
       { id: 308, name: '烏龍奶茶',     emoji: '🫖', price: 55, kcal: 490, caffeine: 2, canHot: true },
       { id: 309, name: '高山青奶茶',   emoji: '🏔️', price: 55, kcal: 500, caffeine: 2, canHot: true },
       { id: 311, name: '嫩仙草奶茶',   emoji: '🌿', price: 65, kcal: 360, caffeine: 2, builtInKcal: 90, builtInTopping: 5, builtInToppingLabel: '嫩仙草' },
+      { id: 312, name: '芭樂甘露', emoji: '🍧', price: 75, caffeine: 0, caffeineFree: true },
     ]
   },
   {
@@ -242,6 +247,8 @@ const TOPPINGS = [
   { label: '琥珀粉圓',        price: 10, kcal: 250 },
   { label: '蘆薈',            price: 15, kcal: 100 },
   { label: '嫩仙草',          price: 10, kcal: 90 },
+  { label: '荔枝凍',          price: 15, kcal: null },
+  { label: '雙粉(粉粿+草仔粿)', price: 15, kcal: null },
 ];
 
 // 糖度對應比例（正常甜→無糖）
@@ -510,8 +517,8 @@ function createDrinkCard(item) {
       <div class="drink-name-en">${drinkEn}</div>
       ${tags.length ? `<div class="drink-tags">${tags.map(t => `<span class="tag ${t.cls}">${t.text}</span>`).join('')}</div>` : ''}
       <div class="drink-meta">
-        <span>${item.kcal ?? '—'}kc</span>
-        <span class="meta-caff ${CAFFEINE_COLORS[caffeineIdx]}"></span>
+        <span>${item.kcal == null ? '熱量未公布' : item.kcal + 'kc'}</span>
+        ${item.caffeine == null ? '' : `<span class="meta-caff ${CAFFEINE_COLORS[caffeineIdx]}"></span>`}
       </div>
       <div class="drink-divider"></div>
       <div class="drink-price"><span class="nt">NT$</span>${item.price}</div>
@@ -714,7 +721,7 @@ function renderToppingChips() {
   el.appendChild(halvedChip);
 }
 
-const HOT_MELT_TOPPINGS = { 0: '粉粿', 2: '粉粿', 5: '仙草' }; // 招牌粉粿, 雙粉, 嫩仙草
+const HOT_MELT_TOPPINGS = { 0: '粉粿', 2: '粉粿', 5: '仙草', 7: '粉粿' };
 function updateHotPowderWarning() {
   const activeBuiltIn = selectedBuiltInTopping === null
     ? currentItem?.builtInTopping
@@ -811,6 +818,8 @@ function getDrinkMeta(item) {
 function calcEstKcal() {
   if (!currentItem) return null;
   const item = currentItem;
+  if (item.kcal == null || selectedToppings.some(i => TOPPINGS[i].kcal == null)
+      || (selectedBuiltInTopping !== null && TOPPINGS[selectedBuiltInTopping]?.kcal == null)) return null;
   const baseKcal = getItemBaseKcal(item);
 
   let sugarRatio = 1.0;

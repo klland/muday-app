@@ -167,7 +167,7 @@ const MENU = [
     items: [
       { id: 214, name: '牡丹紅柚',      emoji: '🌸🍊', price: 70, kcal: 300, caffeine: 2, fixedSugar: true },
       { id: 215, name: '粉粿牡丹紅柚',  emoji: '🌸🍊', price: 85, kcal: 460, caffeine: 2, fixedSugar: true, builtInKcal: 160, builtInTopping: 0, builtInToppingLabel: '粉粿' },
-      { id: 216, name: '芭樂紅柚', emoji: '🍊', price: 65 },
+      { id: 216, name: '芭樂紅柚', emoji: '🍊', price: 65, kcal: 280 },
       { id: 201, name: '牡丹高山青',    emoji: '🌸🏔️', price: 60, kcal: 150, caffeine: 2, limitedSugar: true },
       { id: 202, name: '牡丹蕎麥茶',    emoji: '🌸🌾', price: 60, kcal: 130, caffeine: 0, limitedSugar: true, caffeineFree: true, canHot: true },
       { id: 203, name: '粉粿牡丹檸檬',  emoji: '🌸🍋', price: 70, kcal: 470, caffeine: 1, limitedSugar: true, traceCaffeine: true, builtInKcal: 160, builtInTopping: 0, builtInToppingLabel: '粉粿' },
@@ -196,7 +196,7 @@ const MENU = [
       { id: 308, name: '烏龍奶茶',     emoji: '🫖', price: 55, kcal: 490, caffeine: 2, canHot: true },
       { id: 309, name: '高山青奶茶',   emoji: '🏔️', price: 55, kcal: 500, caffeine: 2, canHot: true },
       { id: 311, name: '嫩仙草奶茶',   emoji: '🌿', price: 65, kcal: 360, caffeine: 2, builtInKcal: 90, builtInTopping: 5, builtInToppingLabel: '嫩仙草' },
-      { id: 312, name: '芭樂甘露', emoji: '🍧', price: 75, caffeine: 0, caffeineFree: true },
+      { id: 312, name: '芭樂甘露', emoji: '🍧', price: 75, kcal: 380, caffeine: 0, caffeineFree: true },
     ]
   },
   {

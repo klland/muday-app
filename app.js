@@ -98,6 +98,13 @@ function cupSvg(theme, id, order = {}) {
       ${name.includes('黑糖') ? '<path d="M10 70V48Q18 64 27 54T42 46L51 38Q44 55 28 58T12 70Z M10 70Q29 54 38 59L50 54V70Z" fill="#864019" opacity=".82"/>' : ''}
       ${/檸|紅柚/.test(name) ? citrusSvg(id) : ''}
       ${name.includes('桂花') ? flowers : ''}
+      ${id === 312 ? `<g fill="#fff1dc">
+        <rect x="17" y="53" width="9" height="8" rx="2" transform="rotate(-15 21 57)"/>
+        <rect x="34" y="51" width="10" height="8" rx="2" transform="rotate(20 39 55)"/>
+        <circle cx="17" cy="64" r="1.8"/><circle cx="23" cy="66" r="1.7"/>
+        <circle cx="28" cy="61" r="1.8"/><circle cx="32" cy="66" r="1.7"/>
+        <circle cx="38" cy="63" r="1.8"/><circle cx="44" cy="65" r="1.7"/>
+      </g>` : ''}
       ${cupToppings(drink, opts, toArr(order.toppings))}
       <path d="M13 28L14.5 43" stroke="white" stroke-width="2.2" stroke-linecap="round" opacity=".93"/>
     </g>
